@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haikal Fadhil Pamungkas – Geology portfolio</title>
+<meta name="claude:search" content="A one-page online portfolio for a nickel laterite exploration geologist. Visitors read a short introduction, the services offered, nine selected map and data projects with pictures, work experience and a link to hire through Upwork. Deep teal and laterite orange colours with large map images, like a freelancer's personal website or online CV.">
+<meta name="description" content="Nickel laterite geologist offering remote drillhole database QA/QC, Micromine modelling and GIS mapping.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1a1c);--ink:light-dark(#13201f,#e8efed);--soft:light-dark(#4b5b59,#a9bab7);
+--deep:#12363a;--deep2:#0d2a2d;--ore:#c8501e;--oreink:light-dark(#b04313,#f08a55);
+--tint:light-dark(#f2f6f5,#122426);--line:light-dark(#dbe4e2,#22393b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--oreink)}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-stretch:112%;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4.2vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0 0 12px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--deep2);color:#fff}
+nav .wrap{display:flex;gap:18px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
+nav b{font-stretch:112%;margin-inline-end:auto}
+nav a{color:#cfe2df;text-decoration:none;font-size:15px;padding:10px 0}
+nav a:hover,nav a:focus-visible{color:#fff}
+
+header{background:var(--deep);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding-block:56px 64px}
+header h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+.role{font-size:clamp(18px,2.2vw,22px);color:#ffc7a8;margin:14px 0 18px;font-weight:600;font-stretch:105%}
+header p{color:#d5e5e2;max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:20px 0 26px;padding:0;list-style:none;color:#fff;font-size:15px}
+.facts li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--ore);margin-inline-end:8px;vertical-align:middle}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.main{background:var(--ore);color:#fff}
+.btn.alt{border:2px solid #8fb3ae;color:#fff}
+.btn:focus-visible,nav a:focus-visible,.shot:focus-visible{outline:3px solid #ffc7a8;outline-offset:3px}
+.hero-img{border-radius:10px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);background:#fff}
+.hero-img figcaption{background:var(--deep2);color:#cfe2df;font-size:13px;padding:8px 12px}
+
+section{padding-block:64px}
+section.tint{background:var(--tint)}
+.lead{color:var(--soft);max-width:62ch;margin-top:12px;font-size:17px}
+
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:32px;background:var(--line);border:2px solid var(--line)}
+.services div{background:var(--bg);padding:22px}
+.services h3{margin-bottom:8px}
+.services h3::before{content:"";display:block;width:28px;height:4px;background:var(--ore);margin-bottom:14px}
+.services p{color:var(--soft);margin:0;font-size:15.5px}
+
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px;margin-top:36px}
+.card{display:flex;flex-direction:column}
+.shots{display:grid;gap:6px;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}
+.shot{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.shot img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .2s}
+.shot:hover img{transform:scale(1.02)}
+@media(prefers-reduced-motion:reduce){.shot img{transition:none}}
+.card h3{margin:16px 0 6px}
+.card p{color:var(--soft);font-size:15.5px;margin-bottom:8px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--tint);border:1px solid var(--line);color:var(--soft);margin:0 6px 6px 0}
+.tag.k{color:var(--oreink);border-color:currentColor;background:transparent}
+
+.xp{margin-top:32px;border-top:3px solid var(--ink)}
+.xp div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.xp time{font-weight:700;color:var(--oreink)}
+.xp h3 small{display:block;font-size:15px;font-weight:500;color:var(--soft);margin-top:4px;font-stretch:100%}
+.xp ul{margin:10px 0 0;padding-inline-start:20px;color:var(--soft)}
+.xp li{margin-bottom:4px}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:32px}
+.box{border:2px solid var(--line);border-radius:10px;padding:24px}
+.box h3{margin-bottom:12px}
+.box ul{margin:0;padding-inline-start:20px}
+.box li{margin-bottom:8px}
+.skills{display:flex;flex-wrap:wrap;margin-top:6px}
+
+footer{background:var(--deep);color:#fff;padding-block:64px}
+footer h2{color:#fff}
+footer p{color:#d5e5e2;max-width:60ch}
+footer .btns{margin-top:22px}
+.hmail{margin:14px 0 0;color:#cfe2df;font-size:15px;overflow-wrap:anywhere}
+footer .mail{margin-top:18px;font-size:17px}footer .mail a{color:#ffc7a8;overflow-wrap:anywhere}
+footer small{display:block;margin-top:40px;color:#8fb3ae;font-size:13px}
+
+@media(max-width:900px){
+header .wrap{grid-template-columns:minmax(0,1fr);padding-block:40px 48px}
+.services{grid-template-columns:repeat(2,minmax(0,1fr))}
+.work,.two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+nav a.opt{display:none}
+.services{grid-template-columns:minmax(0,1fr)}
+.xp div{grid-template-columns:minmax(0,1fr);gap:4px}
+section{padding-block:48px}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+<b>Haikal F. Pamungkas</b>
+<a href="#services">Services</a>
+<a href="#work">Work</a>
+<a href="#experience" class="opt">Experience</a>
+<a href="#contact">Contact</a>
+</div></nav>
+
+<header><div class="wrap">
+<div>
+<h1>Haikal Fadhil Pamungkas</h1>
+<p class="role">Nickel Laterite Geologist | Micromine Drillhole Database &amp; GIS</p>
+<p>I am an exploration geologist with 6 years in nickel laterite exploration and mining in Sulawesi, Indonesia. My strongest area is drillhole data: I clean and check drilling databases, build geological models in Micromine and make clear maps in ArcGIS Pro and QGIS.</p>
+<p>I work remotely with clients on database QA/QC, modelling, desktop prospect assessments and GIS mapping, in English or Indonesian.</p>
+<ul class="facts">
+<li>6+ years since Dec 2020</li>
+<li>POP certified (BNSP)</li>
+<li>B.Eng. Geological Engineering</li>
+<li>Jakarta, UTC+7</li>
+</ul>
+<div class="btns">
+<a class="btn main" href="https://www.upwork.com/freelancers/~01c0a260b6e86ba811?utm_campaign=LLM_claude_MCP_freelancerprofile&amp;utm_content=freelancerprofile&amp;utm_medium=LLM&amp;utm_source=claude">Hire me on Upwork</a>
+</div>
+</div>
+<figure class="hero-img" style="margin:0">
+<img src="../img/09.webp" width="1600" height="1200" alt="Four maps of laterite thickness, limonite thickness, saprolite thickness and average nickel grade made from drillhole data">
+<figcaption>Laterite thickness and nickel grade maps from drillhole data (anonymised)</figcaption>
+</figure>
+</div></header>
+
+<section id="services"><div class="wrap">
+<h2>What I can do for you</h2>
+<p class="lead">Practical help for exploration teams, consultants and investors who need clean data, sound models and clear maps.</p>
+<div class="services" id="svc"></div>
+</div></section>
+
+<section id="work" class="tint"><div class="wrap">
+<h2>Selected work</h2>
+<p class="lead">Every project here uses sample data, open data or anonymised results. Client names, locations, coordinates and boundaries have been removed. Tap a picture to see it full size.</p>
+<div class="work" id="projects"></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<h2>Experience</h2>
+<p class="lead">From wellsite core logging to leading a site exploration department.</p>
+<div class="xp" id="xp"></div>
+
+<div class="two">
+<div class="box">
+<h3>Education and certificates</h3>
+<ul>
+<li>Bachelor’s degree in Geological Engineering, UPN “Veteran” Yogyakarta (2015 – 2020)</li>
+<li>Pengawas Operasional Pertama (POP), Frontline Operational Supervisor for Mineral and Coal Mining, BNSP (issued Jun 2023)</li>
+<li>Competent Person (CP) certification for exploration reporting, scheduled for Jan 2027</li>
+</ul>
+</div>
+<div class="box">
+<h3>Software and skills</h3>
+<div class="skills" id="skills"></div>
+<p style="margin-top:12px;color:var(--soft)">Reporting under SNI 4726:2019, Feasibility Studies, RKAB and Exploration Final Reports. Languages: Indonesian (native), English.</p>
+</div>
+</div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+<h2>Let’s work together</h2>
+<p>Send me your drillhole tables, maps or project questions through Upwork. I am available for remote freelance and contract work.</p>
+<div class="btns">
+<a class="btn main" href="https://www.upwork.com/freelancers/~01c0a260b6e86ba811?utm_campaign=LLM_claude_MCP_freelancerprofile&amp;utm_content=freelancerprofile&amp;utm_medium=LLM&amp;utm_source=claude">Message me on Upwork</a>
+</div>
+<small>© 2026 Haikal Fadhil Pamungkas · Geologist, Indonesia</small>
+</div></footer>
+
+<script>
+{
+const svc=[
+["Drillhole database cleanup and QA/QC","Collar, survey, assay and lithology tables merged and checked, with a report of every error found and how it was fixed."],
+["Resource modelling in Micromine","Nickel laterite geological models, domaining and variogram modelling, plus ore and overburden thickness maps."],
+["GIS mapping","Geological, slope and terrain maps and report figures in ArcGIS Pro, QGIS, Surfer and Global Mapper."],
+["Remote sensing and prospectivity","Desktop assessments that rank targets from satellite imagery, terrain, structure and existing data."],
+["Python data checks and visuals","Custom scripts for validation, ternary diagrams, downhole logs, plans and cross sections."],
+["Ore reconciliation and barge grade analysis","Comparing model, mine and shipment grades to find where the numbers differ and why."]
+];
+document.getElementById('svc').innerHTML=svc.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const P=[
+{t:"Nickel Laterite Thickness and Grade Maps from Drillhole Data",k:"Anonymised project",img:[["09","Thickness and nickel grade maps"]],
+ d:"Map set for a nickel laterite exploration report, made from a drillhole database in QGIS. It shows total laterite, limonite and saprolite thickness and average nickel grade.",s:["QGIS","Cartography","Drillhole data"]},
+{t:"QC Report for a 170,000-Row Nickel Drillhole Database",k:"Anonymised project",img:[["10","Database QC report summary"]],
+ d:"Quality check of a master database with about 4,600 collar records and 173,000 intervals from several drilling campaigns. The checks covered duplicate and missing holes, depth mismatches, gaps, overlaps and missing assays, each listed by hole and row for follow-up.",s:["QA/QC","Data cleaning","Excel"]},
+{t:"Drillhole Database Cleanup and QA/QC Report",k:"Sample data",img:[["04a","Assay table before and after cleanup"],["04b","QA/QC summary chart"]],
+ d:"How I check and clean drilling data, shown on a fictional project with 81 holes and about 1,400 assay rows. Ten checks flagged 244 issues. Six missing intervals were left open as client queries instead of being filled in.",s:["Python","QA/QC","Data cleaning"]},
+{t:"Nickel Laterite Drillhole Plan, Assay Log and Cross Section",k:"Sample data",img:[["05a","Drillhole plan and downhole assay log"],["05b","Laterite cross section"]],
+ d:"Figures that turn a drillhole database into clear visuals: a hole plan with ore thickness and grade, a downhole assay log and a laterite cross section. I can make the same set from your own collar and assay tables.",s:["Python","Data visualization","Mining"]},
+{t:"Gold Prospectivity Mapping from Satellite and Structural Data",k:"Anonymised project",img:[["08a","Iron oxide, lineament and combined prospectivity maps"],["08b","Seven prospect areas"]],
+ d:"Desktop study for a gold project in Indonesia. I combined an iron oxide anomaly map with lineament density to rank prospectivity, then outlined seven areas for follow-up field work.",s:["Remote sensing","ArcGIS","Structural geology"]},
+{t:"Nickel Laterite Desktop Assessment: Terrain and Prospect Ranking",k:"Sample data",img:[["07","Slope classes and priority areas"]],
+ d:"A first-pass desktop assessment for a fictional 817 ha concession. It classifies slope, reviews topography and ranks four priority areas for field checks.",s:["GIS","Remote sensing","Technical writing"]},
+{t:"Fe-SiO2-MgO Ternary Diagram Tool for Laterite Geochemistry",k:"Sample data",img:[["06","Fe-SiO2-MgO ternary diagram"]],
+ d:"A custom Python tool that reads assay tables from Excel and separates limonite, saprolite and bedrock by chemistry. It helps spot samples with a wrong layer code or a possible lab error.",s:["Python","Matplotlib","Geochemistry"]},
+{t:"Landslide Hazard and Geological Mapping, Central Java",k:"Thesis, 2019",img:[["01a","Landslide hazard zonation map"],["01b","Geological map and cross sections"],["01c","Slope classification map"]],
+ d:"My undergraduate thesis in Purworejo, Central Java. I mapped the area at 1:12,500, analysed slope stability at nine sites and combined the hazard factors into one zonation map. Map labels are in Indonesian.",s:["Field mapping","Engineering geology","GIS"]},
+{t:"Topographic Contour Map of Mount Merapi",k:"Open data",img:[["02","Mount Merapi contour map"]],
+ d:"Contour map of the Mount Merapi summit area with shaded relief, made from open elevation data. Heavier index contours keep the steep upper slopes easy to read.",s:["QGIS","Cartography","DEM"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('projects').innerHTML=P.map(p=>`<article class="card">
+<div class="shots" style="--n:${Math.min(p.img.length,p.img.length>2?3:p.img.length)}">${p.img.map(([f,a])=>`<a class="shot" href="../img/${f}.webp" aria-label="Open full size: ${esc(a)}"><img src="../img/${f}.webp" alt="${esc(a)}" loading="lazy" width="1600" height="1200"></a>`).join('')}</div>
+<h3>${esc(p.t)}</h3>
+<div><span class="tag k">${esc(p.k)}</span>${p.s.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
+<p>${esc(p.d)}</p></article>`).join('');
+
+const X=[
+["Jul 2024 – now","Strategic Geologist","PT Makmur Lestari Primatama · Jakarta (hybrid)",
+ ["Set up a standard desktop assessment workflow and completed 50+ desktop assessments, combining field records, lab assays and remote sensing to rank nickel laterite targets.","Built a web-based Drillhole Assay Viewer showing drillhole maps, downhole assay charts and preliminary ore and overburden thickness in one place.","Contributed to Feasibility Study, RKAB and Exploration Final Reports under SNI 4726:2019."]],
+["Jan 2023 – Jul 2024","Exploration Department Head","PT Sumber Mineral Abadi (PAM Tbk. Group) · North Morowali, Central Sulawesi",
+ ["Led a team of site geologists and planned and supervised drilling programs.","Standardized drilling database formats across exploration areas and led the move from ArcMap to ArcGIS Pro.","Processed drillhole data and built geological models in Micromine."]],
+["May 2022 – Jan 2023","Jr. Geologist","PT Indrabakti Mustika (PAM Tbk. Group) · North Konawe, Southeast Sulawesi",
+ ["Verified drilling logs, surveys and lab assays and resolved discrepancies with wellsite geologists and lab analysts.","Planned and supervised drilling and prepared GIS maps and technical reports."]],
+["Dec 2020 – Apr 2022","Wellsite Geologist, Supervisor Geologist and Drafter","PT Geo Maxima Selaras · Kendari, Southeast Sulawesi",
+ ["Logged laterite core and collected samples, supervised drilling against plan and safety specifications, and produced GIS maps and report figures."]]
+];
+document.getElementById('xp').innerHTML=X.map(([d,t,c,b])=>`<div><time>${d}</time><div style="padding:0;border:0;display:block"><h3>${t}<small>${c}</small></h3><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+document.getElementById('skills').innerHTML=["Micromine","ArcGIS Pro","QGIS","Global Mapper","Surfer","Python","Remote sensing","Drillhole databases","Variogram modelling","Core logging","Drilling supervision","Microsoft Excel"].map(s=>`<span class="tag">${s}</span>`).join('');
+}
+</script>
+</body>
+</html>
