@@ -103,6 +103,14 @@ nav a.opt{display:none}
 .xp div{grid-template-columns:minmax(0,1fr);gap:4px}
 section{padding-block:48px}
 }
+.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:56px 16px 20px;background:rgba(6,20,22,.92)}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:6px;background:#fff}
+.lb p{margin:0;color:#e8efee;font-size:15px;text-align:center}
+.lb-x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#c2562a;color:#fff;font-size:28px;line-height:44px;text-align:center;cursor:pointer}
+.lb-x:hover{background:#a8461f}
+.lb-x:focus-visible{outline:3px solid #ffc7a8;outline-offset:3px}
+body.lb-on{overflow:hidden}
 </style>
 </head>
 <body>
@@ -145,7 +153,7 @@ section{padding-block:48px}
 
 <section id="work" class="tint"><div class="wrap">
 <h2>Selected work</h2>
-<p class="lead">Every project here uses sample data, open data or anonymised results. Client names, locations, coordinates and boundaries have been removed. Tap a picture to see it full size.</p>
+<p class="lead">Every project here uses sample data, open data or anonymised results. Client names, locations, coordinates and boundaries have been removed. Tap a picture to see it full size, and tap X to close it.</p>
 <div class="work" id="projects"></div>
 </div></section>
 
@@ -232,6 +240,29 @@ const X=[
 document.getElementById('xp').innerHTML=X.map(([d,t,c,b])=>`<div><time>${d}</time><div style="padding:0;border:0;display:block"><h3>${t}<small>${c}</small></h3><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
 
 document.getElementById('skills').innerHTML=["Micromine","ArcGIS Pro","QGIS","Global Mapper","Surfer","Python","Remote sensing","Drillhole databases","Variogram modelling","Core logging","Drilling supervision","Microsoft Excel"].map(s=>`<span class="tag">${s}</span>`).join('');
+}
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full size picture">
+<button class="lb-x" id="lbx" type="button" aria-label="Close picture">&times;</button>
+<img id="lbimg" alt="">
+<p id="lbcap"></p>
+</div>
+<script>
+{
+const lb=document.getElementById('lb'),im=document.getElementById('lbimg'),cap=document.getElementById('lbcap'),x=document.getElementById('lbx');
+let last=null;
+function close(){lb.classList.remove('open');document.body.classList.remove('lb-on');im.removeAttribute('src');if(last)last.focus();}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a.shot');
+ if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ e.preventDefault();last=a;
+ const alt=a.querySelector('img')?.alt||'';
+ im.src=a.getAttribute('href');im.alt=alt;cap.textContent=alt;
+ lb.classList.add('open');document.body.classList.add('lb-on');x.focus();
+});
+x.addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close();});
 }
 </script>
 </body>
